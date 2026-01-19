@@ -1,0 +1,379 @@
+{
+  "info": {
+    "_postman_id": "57e66213-f902-486e-8564-6a282b8f770d",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51612778",
+    "_collection_link": "https://go.postman.co/collection/51612778-57e66213-f902-486e-8564-6a282b8f770d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Vendors",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/vendors",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "vendors"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Purchase Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n     \"vendorId\": 1,\n     \"items\": [\n       {\n         \"description\": \"Laptop Dell XPS\",\n         \"quantity\": 5,\n         \"unitPrice\": 50000\n       },\n       {\n         \"description\": \"Wireless Mouse\",\n         \"quantity\": 10,\n         \"unitPrice\": 500\n       }\n     ]\n   }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/purchase-orders\n",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "purchase-orders\n"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Vendor",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n     \"name\": \"ABC Suppliers Ltd\",\r\n     \"contactPerson\": \"John Doe\",\r\n     \"email\": \"john@abcsuppliers.com\",\r\n     \"phone\": \"9876543210\",\r\n     \"paymentTerms\": 30,\r\n     \"status\": \"Active\"\r\n   }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/vendors",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "vendors"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Vendor by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/vendors/1\n",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "vendors",
+            "1\n"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Vendor",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n     \"name\": \"ABC Suppliers Updated\",\r\n     \"contactPerson\": \"Jane Smith\",\r\n     \"email\": \"john@abcsuppliers.com\",\r\n     \"phone\": \"9876543210\",\r\n     \"paymentTerms\": 45,\r\n     \"status\": \"Active\"\r\n   }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/vendors/1",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "vendors",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/purchase-orders\n",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "purchase-orders\n"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Purchase Order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/purchase-orders/1\n",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "purchase-orders",
+            "1\n"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update PO Status",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"Approved\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/purchase-orders/1/status",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "purchase-orders",
+            "1",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n     \"purchaseOrderId\": 1,\r\n     \"amount\": 100000,\r\n     \"paymentMethod\": \"UPI\",\r\n     \"paymentDate\": \"2026-01-19\",\r\n     \"notes\": \"Partial payment for PO\"\r\n   }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/payments",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "payments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/payments",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "payments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Payment by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/payments/1\n",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "payments",
+            "1\n"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Vendor Outstanding Analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://qistonpe-backend-production-0d15.up.railway.app/analytics/vendor-outstanding",
+          "protocol": "https",
+          "host": [
+            "qistonpe-backend-production-0d15",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "analytics",
+            "vendor-outstanding"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
