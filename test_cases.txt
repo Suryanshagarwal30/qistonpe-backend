@@ -1,0 +1,368 @@
+PS D:\qistonpe-backend> $payment = @{
+>>   purchaseOrderId = 1
+>>   paymentDate = "2026-01-20"                                               >>   amount = 20000                                                           >>   paymentMethod = "UPI"                                                    >>   notes = "Test partial payment"                                           
+>> } | ConvertTo-Json
+>> 
+>> Invoke-WebRequest -Uri "http://localhost:3000/payments" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $payment `
+>>   -UseBasicParsing
+
+
+StatusCode        : 201
+StatusDescription : Created
+Content           : {"id":4,"paymentReference":"PAY-20260119-004","purchaseOr 
+                    derId":1,"paymentDate":"2026-01-20","amount":"20000.00"," 
+                    paymentMethod":"UPI","notes":"Test partial
+                    payment","createdAt":"2026-01-19T00:04:50.0...
+RawContent        : HTTP/1.1 201 Created
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 618
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:04:50...
+Forms             :
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    618]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        :
+RawContentLength  : 618
+
+
+
+PS D:\qistonpe-backend> curl http://localhost:3000/purchase-orders/1
+                                                                              Security Warning: Script Execution Risk                                       Invoke-WebRequest parses the content of the web page. Script code in the web  page might be run when the page is parsed.                                    
+      RECOMMENDED ACTION:
+      Use the -UseBasicParsing switch to avoid script code execution.
+
+      Do you want to continue?
+
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help
+(default is "N"):A
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"id":1,"poNumber":"PO-20260119-001","vendorId":1,"poDate 
+                    ":"2026-01-15","totalAmount":"50000.00","dueDate":"2026-0 
+                    2-14","status":"Partially Paid","createdAt":"2026-01-19T0 
+                    0:00:58.131Z","updatedAt":"20...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 854
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:05:05 GMT...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    854]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 854
+
+
+
+PS D:\qistonpe-backend> $finalPayment = @{
+>>   purchaseOrderId = 1
+>>   paymentDate = "2026-01-21"                                               >>   amount = 30000                                                           >>   paymentMethod = "NEFT"                                                   >>   notes = "Final payment"                                                  
+>> } | ConvertTo-Json
+>>
+>> Invoke-WebRequest -Uri "http://localhost:3000/payments" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $finalPayment `
+>>   -UseBasicParsing
+
+
+StatusCode        : 201
+StatusDescription : Created
+Content           : {"id":5,"paymentReference":"PAY-20260119-005","purchaseOr
+                    derId":1,"paymentDate":"2026-01-21","amount":"30000.00"," 
+                    paymentMethod":"NEFT","notes":"Final
+                    payment","createdAt":"2026-01-19T00:05:17.700Z","...      
+RawContent        : HTTP/1.1 201 Created
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 608
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:05:17...
+Forms             : 
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,                        608]...}                                                  Images            : {}                                                        InputFields       : {}                                                        
+Links             : {}
+ParsedHtml        :
+RawContentLength  : 608
+
+
+
+PS D:\qistonpe-backend> curl http://localhost:3000/purchase-orders/1
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"id":1,"poNumber":"PO-20260119-001","vendorId":1,"poDate
+                    ":"2026-01-15","totalAmount":"50000.00","dueDate":"2026-0 
+                    2-14","status":"Fully Paid","createdAt":"2026-01-19T00:00 
+                    :58.131Z","updatedAt":"2026-0...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 1089
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:05:27 GMT...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    1089]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 1089
+
+
+
+PS D:\qistonpe-backend> # Try to pay more than outstanding on PO #3
+>> $overpay = @{
+>>   purchaseOrderId = 3
+>>   paymentDate = "2026-01-21"
+>>   amount = 999999
+>>   paymentMethod = "Cash"
+>> } | ConvertTo-Json
+>>
+>> Invoke-WebRequest -Uri "http://localhost:3000/payments" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $overpay `
+>>   -UseBasicParsing
+Invoke-WebRequest : {"message":"Payment exceeds outstanding 
+amount","error":"Bad Request","statusCode":400}
+At line:9 char:1
++ Invoke-WebRequest -Uri "http://localhost:3000/payments" `
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:H  
+   ttpWebRequest) [Invoke-WebRequest], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerS  
+   hell.Commands.InvokeWebRequestCommand
+PS D:\qistonpe-backend> # Try to pay more than outstanding on PO #3
+>> $overpay = @{
+>>   purchaseOrderId = 3
+>>   paymentDate = "2026-01-21"
+>>   amount = 999999
+>>   paymentMethod = "Cash"
+>> } | ConvertTo-Json
+>>
+>> Invoke-WebRequest -Uri "http://localhost:3000/payments" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $overpay `
+>>   -UseBasicParsing
+Invoke-WebRequest : {"message":"Payment exceeds outstanding                   amount","error":"Bad Request","statusCode":400}                               At line:9 char:1                                                              + Invoke-WebRequest -Uri "http://localhost:3000/payments" `                   
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:H  
+   ttpWebRequest) [Invoke-WebRequest], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerS 
+   hell.Commands.InvokeWebRequestCommand
+PS D:\qistonpe-backend> curl http://localhost:3000/vendors/5
+>>
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"id":5,"name":"Premium
+                    Hardware","contactPerson":"Robert Brown","email":"robert@ 
+                    premiumhw.com","phone":"9876543214","paymentTerms":"60"," 
+                    status":"Inactive","createdAt":"2026-01-19T00:00:58.124Z" 
+                    ,"upd...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 255
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:05:53 GMT...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    255]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 255
+
+
+
+PS D:\qistonpe-backend> $badPO = @{
+>>   vendorId = 5
+>>   poDate = "2026-01-21"
+>>   items = @(
+>>     @{
+>>       description = "Test Item"
+>>       quantity = 1
+>>       unitPrice = 1000
+>>     }
+>>   )
+>> } | ConvertTo-Json -Depth 3
+>>
+>> Invoke-WebRequest -Uri "http://localhost:3000/purchase-orders" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $badPO `
+>>   -UseBasicParsing
+Invoke-WebRequest : {"message":"Cannot create PO for inactive                 vendor","error":"Bad Request","statusCode":400}                               At line:13 char:1                                                             + Invoke-WebRequest -Uri "http://localhost:3000/purchase-orders" `            
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:H  
+   ttpWebRequest) [Invoke-WebRequest], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerS  
+   hell.Commands.InvokeWebRequestCommand
+PS D:\qistonpe-backend> curl http://localhost:3000/analytics/vendor-outstanding
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : [{"vendorId":1,"vendorName":"ABC Supplies Ltd","vendorEma 
+                    il":"john@abcsupplies.com","outstanding":95000},{"vendorI 
+                    d":2,"vendorName":"XYZ Electronics","vendorEmail":"jane@x 
+                    yzelectronics.com","outstandi...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 518
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:06:24 GMT...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    518]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 518
+
+
+
+PS D:\qistonpe-backend> [
+>>   {
+>>     "vendorId": 1,
+>>     "vendorName": "ABC Supplies Ltd",
+>>     "totalPurchaseOrders": 125000,
+>>     "totalPaid": 80000,
+>>     "outstandingBalance": 45000
+>>   },
+>>   ...
+>> ]
+At line:1 char:2
++ [
++  ~
+Missing type name after '['.
+At line:3 char:15
++     "vendorId": 1,
++               ~
+Unexpected token ':' in expression or statement.
+At line:8 char:5
++   },
++     ~
+Missing expression after ','.
+At line:9 char:5
++   ...
++     ~
+You must provide a value expression following the '..' operator.
+At line:9 char:5
++   ...
++     ~
+Unexpected token '.' in expression or statement.
+At line:9 char:5
++   ...
++     ~
+Missing expression after '.' in pipeline element.
+At line:9 char:6                                                              +   ...                                                                       +      ~                                                                      Unexpected token '                                                            
+' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecord  
+   Exception
+    + FullyQualifiedErrorId : MissingTypename
+
+PS D:\qistonpe-backend> curl http://localhost:3000/analytics/vendor-outstanding
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : [{"vendorId":1,"vendorName":"ABC Supplies Ltd","vendorEma 
+                    il":"john@abcsupplies.com","outstanding":95000},{"vendorI 
+                    d":2,"vendorName":"XYZ Electronics","vendorEmail":"jane@x 
+                    yzelectronics.com","outstandi...
+RawContent        : HTTP/1.1 200 OK
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 518
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:06:49 GMT...
+Forms             : {}
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    518]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 518
+
+
+
+PS D:\qistonpe-backend> $newPO = @{
+>>   vendorId = 2
+>>   poDate = "2026-01-21"
+>>   items = @(
+>>     @{
+>>       description = "New Laptop"
+>>       quantity = 5
+>>       unitPrice = 6000
+>>     },
+>>     @{
+>>       description = "New Monitor"
+>>       quantity = 10                                                        >>       unitPrice = 4000                                                     >>     }                                                                      >>   )                                                                        
+>> } | ConvertTo-Json -Depth 3
+>>
+>> Invoke-WebRequest -Uri "http://localhost:3000/purchase-orders" `
+>>   -Method POST `
+>>   -ContentType "application/json" `
+>>   -Body $newPO `
+>>   -UseBasicParsing
+
+
+StatusCode        : 201
+StatusDescription : Created
+Content           : {"id":6,"poNumber":"PO-20260119-006","vendorId":2,"poDate 
+                    ":"2026-01-21","totalAmount":"70000.00","dueDate":"2026-0 
+                    2-05","status":"Draft","createdAt":"2026-01-19T00:07:04.7 
+                    65Z","updatedAt":"2026-01-19T...
+RawContent        : HTTP/1.1 201 Created
+                    Access-Control-Allow-Origin: *
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 698
+                    Content-Type: application/json; charset=utf-8
+                    Date: Mon, 19 Jan 2026 00:07:04...
+Forms             :
+Headers           : {[Access-Control-Allow-Origin, *], [Connection,
+                    keep-alive], [Keep-Alive, timeout=5], [Content-Length,    
+                    698]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        :
+RawContentLength  : 698
